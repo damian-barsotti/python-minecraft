@@ -4,7 +4,7 @@ FROM nimmis/spigot@${SPIGOT_DIGEST}
 
 MAINTAINER Damian Barsotti <damian.barsotti@unc.edu.ar>
 
-RUN wget https://dlcdn.apache.org/maven/maven-3/3.9.4/binaries/apache-maven-3.9.4-bin.tar.gz
+RUN wget https://archive.apache.org/dist/maven/maven-3/3.9.4/binaries/apache-maven-3.9.4-bin.tar.gz
 
 RUN tar -xzvf apache-maven-3.9.4-bin.tar.gz
 

@@ -1,4 +1,4 @@
-ARG PYTHON_TAG=3.9.16-bullseye
+ARG PYTHON_TAG=3.9-bookworm
 
 FROM python:${PYTHON_TAG}
 
