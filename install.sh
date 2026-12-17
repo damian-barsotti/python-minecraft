@@ -19,7 +19,7 @@ DIRNAME="${0%/*}"
 
 cat <<EOF > "$DIRNAME"/.env
 UID=$(id -u)
-GID=$(id -u)
+GID=$(id -g)
 EOF
 
 "$DIRNAME"/docker-compose.sh down
