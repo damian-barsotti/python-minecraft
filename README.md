@@ -50,7 +50,24 @@ finishes.
 mc-log.sh
 ```
 
+### Send server commands
+
+Any Minecraft server command can be sent from the terminal, without the
+leading `/`. For example:
+
+```sh
+./mc-send.sh time set day
+./mc-send.sh gamerule doDaylightCycle false
+./mc-send.sh weather clear
+```
+
+The output is shown in the Spigot logs (see above).
+
 ### Define server operator
+
+To type commands in the game chat (`T` key), for example `/time set day`,
+the player must be a server operator. Otherwise the server answers
+"I'm sorry, but you do not have permission...".
 
 ```sh
 ./mc-send.sh op <player name>
