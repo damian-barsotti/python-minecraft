@@ -29,7 +29,7 @@ finishes.
 1. Start minecraft luncher.
 1. Select '1.16.5' Minecraft's version.
 1. Select Multiplayer game.
-1. Select localhost server.
+1. Select Minecraft Server.
 
 ### To Lunch Idle ide
 
