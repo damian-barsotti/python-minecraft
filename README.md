@@ -8,6 +8,36 @@ Dockerized Python Minecraft API for the book [Learn to Program with Minecraft](h
 
 See [Docker](https://docs.docker.com/get-docker/).
 
+### Windows
+
+On Windows everything runs inside WSL2 (Windows Subsystem for Linux).
+
+1. Open PowerShell as administrator and install WSL2 with Ubuntu, Docker
+   Desktop and the Minecraft launcher:
+
+   ```powershell
+   wsl --install
+   winget install -e --id Docker.DockerDesktop
+   winget install -e --id Mojang.MinecraftLauncher
+   ```
+
+1. Reboot.
+1. Open Docker Desktop and enable WSL integration for Ubuntu
+   (Settings → Resources → WSL Integration).
+1. Open the Ubuntu terminal and clone this repository there (not under
+   `/mnt/c`), so the scripts keep Linux line endings:
+
+   ```sh
+   git clone https://github.com/damian-barsotti/python-minecraft.git
+   cd python-minecraft
+   ```
+
+1. Continue with [Run](#run). All the `./*.sh` commands below are run in
+   the Ubuntu terminal.
+
+On Windows 10 the ide also needs an X server, for example
+`winget install -e --id marha.VcXsrv`. Windows 11 does not need it.
+
 ### Run
 
 ```sh
