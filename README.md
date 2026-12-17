@@ -12,13 +12,12 @@ See [Docker](https://docs.docker.com/get-docker/).
 
 On Windows everything runs inside WSL2 (Windows Subsystem for Linux).
 
-1. Open PowerShell as administrator and install WSL2 with Ubuntu, Docker
-   Desktop and the Minecraft launcher:
+1. Open PowerShell as administrator and install WSL2 with Ubuntu and
+   Docker Desktop:
 
    ```powershell
    wsl --install
    winget install -e --id Docker.DockerDesktop
-   winget install -e --id Mojang.MinecraftLauncher
    ```
 
 1. Reboot.
@@ -32,6 +31,7 @@ On Windows everything runs inside WSL2 (Windows Subsystem for Linux).
    cd python-minecraft
    ```
 
+1. Install a Minecraft Java Edition launcher of your choice on Windows.
 1. Continue with [Run](#run). All the `./*.sh` commands below are run in
    the Ubuntu terminal.
 
