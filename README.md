@@ -35,10 +35,8 @@ On Windows everything runs inside WSL2 (Windows Subsystem for Linux).
 1. Continue with [Run](#run). All the `./*.sh` commands below are run in
    the Ubuntu terminal.
 
-On Windows the easiest way to program is the [web ide](#web-ide-vs-code-in-a-web-browser),
-which runs in the Windows web browser. The Idle ide opens a Linux window:
-Windows 11 supports it out of the box, but Windows 10 needs an X server,
-for example `winget install -e --id marha.VcXsrv`.
+Programs are written in the [web ide](#web-ide-vs-code-in-a-web-browser),
+which opens in the Windows web browser.
 
 ### Run
 
@@ -63,13 +61,6 @@ finishes.
 1. Select Multiplayer game.
 1. Select Minecraft Server.
 
-### To Lunch Idle ide
-
-```sh
-./ide.sh
-```
-'workdir' git folder is mounted at home inside the ide.
-
 ### Web ide (VS Code in a web browser)
 
 ```sh
@@ -77,7 +68,8 @@ finishes.
 ```
 and open <http://localhost:8080> in a web browser. The first time it
 installs the Python extension. Programs are saved in the 'workdir' folder,
-as with Idle, and are run from the editor's terminal or its run button.
+which is mounted at home inside the ide, and are run from the editor's
+terminal or its run button.
 Press `Ctrl+C` in the terminal where `./web-ide.sh` runs to stop it.
 
 The web ide has no password, so it is only reachable from this computer.

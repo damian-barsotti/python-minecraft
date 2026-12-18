@@ -13,4 +13,4 @@ docker run -it --rm --name mc-python \
    -v "$WD_DIR:$WD_DIR" --user $MYUID:$MYGID \
    -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro \
    --workdir "$WD_DIR" \
-   damian-barsotti/mc-python:1.0
+   damian-barsotti/mc-python:3.0
