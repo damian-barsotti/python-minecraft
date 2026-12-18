@@ -19,3 +19,12 @@ RUN echo 'deb [ signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg ] htt
 RUN apt-get update -q &&\
     apt-get install -yq  socat &&\
     apt-get install -yq codium
+
+# install code-server (VS Code in a web browser)
+ARG CODE_SERVER_VERSION=4.151.0
+
+RUN ARCH=$(dpkg --print-architecture) &&\
+    wget -qO /tmp/code-server.deb \
+      https://github.com/coder/code-server/releases/download/v${CODE_SERVER_VERSION}/code-server_${CODE_SERVER_VERSION}_${ARCH}.deb &&\
+    apt-get install -yq /tmp/code-server.deb &&\
+    rm /tmp/code-server.deb

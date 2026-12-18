@@ -15,12 +15,14 @@ services:
 
   mc-python:
     build: python
-    image: damian-barsotti/mc-python:2.0
+    image: damian-barsotti/mc-python:3.0
     working_dir: ${HOME}
     environment:
       - DISPLAY=${DISPLAY}
     user: "${UID}:${GID}"
     tty: true
+    ports:
+      - '127.0.0.1:8080:8080'
     volumes:
       - ./workdir:${HOME}
       - /etc/passwd:/etc/passwd:ro
