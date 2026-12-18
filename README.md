@@ -38,6 +38,13 @@ On Windows everything runs inside WSL2 (Windows Subsystem for Linux).
 Programs are written in the [web ide](#web-ide-vs-code-in-a-web-browser),
 which opens in the Windows web browser.
 
+The `windows` folder has `start.cmd` and `stop.cmd`, which run `./start.sh`
+and `./stop.sh` in WSL with a double click (`start.cmd` also opens the web
+ide). Copy them to the Windows desktop if you like: in the File Explorer
+they are under `\\wsl$\Ubuntu\home\<user>\python-minecraft\windows`. They assume the
+repository is at `~/python-minecraft` in the default WSL distribution;
+edit the path inside them otherwise.
+
 ### Run
 
 ```sh
