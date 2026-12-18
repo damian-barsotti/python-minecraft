@@ -63,14 +63,12 @@ finishes.
 
 ### Web ide (VS Code in a web browser)
 
-```sh
-./web-ide.sh
-```
-and open <http://localhost:8080> in a web browser. The first time it
-installs the Python extension. Programs are saved in the 'workdir' folder,
-which is mounted at home inside the ide, and are run from the editor's
-terminal or its run button.
-Press `Ctrl+C` in the terminal where `./web-ide.sh` runs to stop it.
+After `./start.sh`, open <http://localhost:8080> in a web browser. The web
+ide starts and stops together with the server. The first start takes a bit
+longer because it installs the Python extension.
+
+Programs are saved in the 'workdir' folder, which is mounted at home inside
+the ide, and are run from the editor's terminal or its run button.
 
 The web ide has no password, so it is only reachable from this computer.
 

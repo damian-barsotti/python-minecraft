@@ -1,0 +1,37 @@
+#!/bin/bash
+#
+# Main process of the mc-python container:
+# - socat forwards localhost:4711 to the RaspberryJuice API in spigot-python
+# - code-server serves VS Code at port 8080
+# If either one exits, the other is stopped and the container exits.
+#
+
+# Use the Python that has mcpi (/usr/local/bin/python), not Debian's /bin/python3
+SETTINGS_DIR="$HOME/.local/share/code-server/Machine"
+if [ ! -f "$SETTINGS_DIR/settings.json" ]
+then
+    mkdir -p "$SETTINGS_DIR"
+    cat <<EOF > "$SETTINGS_DIR/settings.json"
+{
+    "python.defaultInterpreterPath": "/usr/local/bin/python"
+}
+EOF
+fi
+
+socat TCP-LISTEN:4711,fork TCP:spigot-python:4711 &
+
+# Install the Python extension the first time (needs Internet access)
+code-server --list-extensions | grep -q ms-python.python \
+|| code-server --install-extension ms-python.python \
+|| echo "Could not install the Python extension, continuing without it" 1>&2
+
+code-server --bind-addr 0.0.0.0:8080 --auth none \
+    --disable-telemetry --disable-update-check "$HOME" &
+
+trap 'kill $(jobs -p) 2>/dev/null' TERM INT
+
+wait -n
+STATUS=$?
+
+kill $(jobs -p) 2>/dev/null
+exit $STATUS
